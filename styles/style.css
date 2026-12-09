@@ -1,11 +1,4 @@
-html,
-body {
-  margin: 0;
-  padding: 0;
-}
-
 .page {
-  padding-inline: 20px;
   background-color: var(--background-color);
   background-image: var(--background-image);
   background-position: center;
@@ -13,6 +6,12 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   font-family: var(--main-font);
+}
+
+.header,
+.main,
+.container_footer {
+  padding-inline: 20px;
 }
 
 .header {
@@ -33,8 +32,8 @@ body {
   block-size: 25px;
   inset-block-start: 20px;
   inset-inline-end: 1px;
-  border-block-start: 1px solid var(--accent-color-text);
-  border-inline-end: 1px solid var(--accent-color-text);
+  border-block-start: 1px inset var(--accent-color-text);
+  border-inline-end: 1px inset var(--accent-color-text);
 }
 
 .decorated-zone::after {
@@ -44,8 +43,8 @@ body {
   block-size: 25px;
   inset-block-end: 20px;
   inset-inline-start: 1px;
-  border-block-end: 1px solid var(--accent-color-text);
-  border-inline-start: 1px solid var(--accent-color-text);
+  border-block-end: 1px inset var(--accent-color-text);
+  border-inline-start: 1px inset var(--accent-color-text);
 }
 
 .header__dark-decoration {
@@ -77,8 +76,8 @@ body {
 }
 
 .header__theme-menu {
-  align-self: start;
-  justify-self: center;
+  display: grid;
+  justify-content: center;
 }
 
 .header__theme-menu-list {
@@ -93,6 +92,7 @@ body {
 }
 
 .header__theme-menu-item {
+  gap: 23px;
   font-family: var(--main-font);
   font-size: 18px;
   font-weight: 400;
@@ -262,7 +262,7 @@ body {
 
 .gallery {
   display: grid;
-  grid-template-rows: min-content 1fr;
+  grid-template-rows: 23px 1fr;
   gap: 20px;
   margin-block-end: 60px;
 }
@@ -271,7 +271,11 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: 260px 315px 428px;
-  gap: 20px;
+  row-gap: 20px;
+  column-gap: 20px;
+  align-items: center;
+  justify-items: center;
+  justify-content: center;
 }
 
 .gallery_img {
@@ -331,12 +335,15 @@ body {
 
 @media screen and (max-width: 768px) {
   .header__theme-menu {
-    align-self: start;
-    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
   }
 
   .header__theme-menu-list {
+    display: flex;
     flex-direction: column;
+    justify-self: center;
     gap: 11.5px;
     margin-block-start: 30px;
   }
@@ -363,12 +370,15 @@ body {
   }
 
   .images {
+    display: grid;
     grid-template-rows: 192px 230px 318px;
   }
 }
 
 @media screen and (max-width: 375px) {
-  .page {
+  .header,
+  .main,
+  .container_footer {
     padding-inline: 10px;
   }
 
