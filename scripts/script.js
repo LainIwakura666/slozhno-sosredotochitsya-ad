@@ -1,39 +1,41 @@
-(function () {
-  'use strict';
+const themeButtons = document.querySelectorAll('.header__theme-menu-button');
 
-  const STORAGE_KEY = 'theme';
-  const root = document.documentElement;
-  const buttons = document.querySelectorAll('[data-theme]');
+function changeTheme(theme) {
+  document.body.className = 'page';
+  document.body.classList.add(`theme_${theme}`);
+  localStorage.setItem('theme', theme);
+}
 
-  function applyTheme(theme) {
-    root.classList.remove('theme-dark', 'theme-light', 'theme-auto');
-    root.classList.add(`theme-${theme}`);
-    localStorage.setItem(STORAGE_KEY, theme);
-    updateButtons(theme);
-  }
-
-  function updateButtons(activeTheme) {
-    buttons.forEach((btn) => {
-      const isActive = btn.dataset.theme === activeTheme;
-      btn.classList.toggle('is-active', isActive);
-      btn.disabled = isActive;
+themeButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    themeButtons.forEach((btn) => {
+      btn.classList.remove('header__theme-menu-button_active');
+      btn.removeAttribute('disabled');
     });
-  }
 
-  function init() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      applyTheme(saved);
+    if (button.classList.contains('header__theme-menu-button_type_light')) {
+      changeTheme('light');
+    } else if (button.classList.contains('header__theme-menu-button_type_dark')) {
+      changeTheme('dark');
     } else {
-      applyTheme('dark');
+      changeTheme('auto');
+    }
+
+    button.classList.add('header__theme-menu-button_active');
+    button.setAttribute('disabled', true);
+  });
+});
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    changeTheme(savedTheme);
+    const activeButton = document.querySelector(`.header__theme-menu-button_type_${savedTheme}`);
+    if (activeButton) {
+      activeButton.classList.add('header__theme-menu-button_active');
+      activeButton.setAttribute('disabled', true);
     }
   }
+}
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.theme);
-    });
-  });
-
-  init();
-})();
+initTheme();
