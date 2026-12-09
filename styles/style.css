@@ -1,8 +1,8 @@
-@import url('./fonts.css');
 @import url('./variables.css');
 @import url('./globals.css');
 @import url('./dark.css');
 @import url('./light.css');
+@import url('./fonts.css');
 
 .page {
   background-color: var(--background-color);
@@ -209,6 +209,7 @@
   line-height: 23.4px;
   text-align: left;
   color: var(--accent-color-text);
+  background-color: transparent;
 }
 
 .accent-title {
@@ -330,6 +331,33 @@
   color: var(--title-color);
 }
 
+@media screen and (max-width: 1024px) {
+  .first-section {
+    grid-template-columns: 236px 1fr;
+  }
+
+  .third-block {
+    grid-template-columns: 236px 1fr;
+  }
+
+  .first-title {
+    max-inline-size: 236px;
+  }
+
+  .images {
+    grid-template-rows: 200px 240px 320px;
+  }
+
+  .title {
+    margin-inline-start: 0;
+    font-size: clamp(6rem, 0.5rem + 11.25vw, 7.5rem);
+  }
+
+  .title_footer {
+    font-size: clamp(6rem, 0.5rem + 11.25vw, 7.5rem);
+  }
+}
+
 @media screen and (max-width: 768px) {
   .header__theme-menu {
     display: flex;
@@ -374,9 +402,7 @@
 
 @media screen and (max-width: 375px) {
   .page {
-    padding-block-start: 0;
     padding-inline: 10px;
-    margin-block-start: 0;
   }
 
   .decorated-zone::before {
