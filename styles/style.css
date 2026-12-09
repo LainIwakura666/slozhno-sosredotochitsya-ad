@@ -26,6 +26,10 @@
   padding: 20px;
 }
 
+.footer {
+  place-items: center;
+}
+
 /* Декоративные элементы (уголки) */
 .decorated-zone {
   position: relative;
@@ -133,12 +137,12 @@
 }
 
 /* Футер */
-.footer__text {
-  justify-self: center;
-  align-self: center;
-  font-size: 18px;
+.footer__title {
+  font-family: var(--font-main);
+  font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   font-weight: 700;
-  /* Свечение для надписи focus */
+  text-align: center;
+  color: var(--heading-color);
   text-shadow: 2px 2px 0 var(--accent-color);
 }
 
@@ -178,7 +182,17 @@
   .section--what .section__title {
     max-inline-size: 314px;
   }
-  .card-list--grid {
+}
+
+/* Сетка для карточек */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 1024px) {
+  .cards-container--grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     column-gap: var(--gap);
@@ -240,11 +254,6 @@
 }
 
 /* Карточки и списки */
-.card-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 .card__heading {
   margin-block-end: 10px;
   color: var(--accent-color);
