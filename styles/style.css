@@ -1,5 +1,374 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  font-family: var(--font-main);
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--text-dark);
+  background-color: var(--bg-dark);
+  background-image: var(--cover-default);
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.theme-dark .page {
+  background-image: var(--cover-dark, var(--cover-default));
+}
+
+.theme-light .page {
+  background-image: var(--cover-light, var(--cover-default));
+}
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto max-content auto;
+  align-items: center;
+  min-block-size: 97vh;
+  padding: 10px;
+}
+
+.footer {
+  display: grid;
+  min-block-size: 100vh;
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  .header {
+    min-block-size: 96vh;
+    padding: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header {
+    min-block-size: 94.7vh;
+  }
+}
+
+.header__corner {
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  pointer-events: none;
+}
+
+.header__corner--tl {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  border-block-start: 1px solid var(--accent);
+  border-inline-end: 1px solid var(--accent);
+}
+
+.header__corner--br {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  border-block-end: 1px solid var(--accent);
+  border-inline-start: 1px solid var(--accent);
+}
+
+.rec {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rec);
+  font-size: 18px;
+}
+
+.rec__dot {
+  display: block;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background-color: var(--rec);
+  box-shadow: 0 0 5px 4px var(--rec);
+}
+
+.theme-menu {
+  justify-self: end;
+  margin-block-start: 5px;
+}
+
+.theme-menu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+@media (min-width: 768px) {
+  .theme-menu {
+    margin-block-start: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .theme-menu {
+    justify-self: center;
+    align-self: start;
+    margin: 0;
+  }
+
+  .theme-menu__list {
+    flex-direction: row;
+  }
+}
+
+.theme-menu__btn {
+  padding: 0 13px;
+  outline: 1px solid transparent;
+  color: var(--accent);
+  text-transform: lowercase;
+  background-color: transparent;
+  transition: outline-color 0.2s ease;
+  cursor: pointer;
+}
+
+.theme-menu__btn:hover {
+  outline: 1px solid var(--accent);
+}
+
+.theme-menu__btn:focus {
+  outline: none;
+}
+
+.theme-menu__btn:focus-visible {
+  border-block-end: 1px solid var(--accent);
+  outline: none;
+}
+
+.theme-menu__btn.is-active {
+  outline: 1px solid var(--accent);
+  pointer-events: none;
+}
+
+.header__title {
+  align-self: start;
+  margin-block-start: 15px;
+  text-shadow: 4px 4px 0 var(--accent);
+}
+
+.header__title-accent {
+  display: block;
+  color: var(--heading-dark);
+  font-weight: 700;
+  font-size: var(--title-size-mobile);
+  line-height: 0.825;
+}
+
+@media (min-width: 768px) {
+  .header__title {
+    margin: 20px 0 0 -20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__title {
+    margin: 45px 0 0 -20px;
+  }
+
+  .header__title-accent {
+    font-size: var(--title-size-desktop);
+  }
+}
+
+.header__subtitle {
+  justify-self: end;
+  max-inline-size: 364px;
+  padding-inline-end: 50px;
+}
+
+@media (min-width: 768px) {
+  .header__subtitle {
+    margin: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__subtitle {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.footer__text {
+  justify-self: center;
+  align-self: center;
+  font-size: 18px;
+  text-shadow: 2px 2px 0 var(--accent);
+}
+
+.section {
+  margin-block-start: 50px;
+}
+
+.section--why {
+  margin-block-start: 49px;
+}
+
+@media (min-width: 768px) {
+  .section--why {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    column-gap: var(--gap);
+    margin-block-start: 81px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section--why {
+    grid-template-columns: 314px 1fr;
+  }
+}
+
+.section--what {
+  margin-block-start: 50px;
+}
+
+@media (min-width: 768px) {
+  .section--what {
+    margin-block-start: 60px;
+  }
+
+  .section--what .section__title {
+    max-inline-size: 236px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section--what .section__title {
+    max-inline-size: 314px;
+  }
+
+  .card-list--grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: var(--gap);
+  }
+}
+
+.section--how {
+  margin-block-start: 50px;
+}
+
+@media (min-width: 768px) {
+  .section--how {
+    display: grid;
+    grid-template-columns: 236px 1fr;
+    column-gap: var(--gap);
+    margin-block-start: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section--how {
+    grid-template-columns: 314px 1fr;
+    margin-block-start: 60px;
+  }
+}
+
+.section--gallery {
+  margin: 50px 0 47px;
+}
+
+@media (min-width: 768px) {
+  .section--gallery {
+    margin: 60px 0 74px;
+  }
+}
+
+.section__title {
+  margin-block-end: 20px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.section__subtitle {
+  margin-block-end: 20px;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card__heading {
+  margin-block-end: 10px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.card__paragraph {
+  line-height: 1.3;
+}
+
+.advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.advice__heading {
+  margin-block-end: 10px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.advice__paragraph {
+  line-height: 1.3;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-block-start: 10px;
+}
+
+.gallery__pic {
+  inline-size: 100%;
+}
+
+@media (min-width: 768px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, fit-content);
+    gap: 16px var(--gap);
+    margin-block-start: 19px;
+  }
+
+  .gallery__item:nth-child(1) {
+    grid-column: 1 / 3;
+  }
+
+  .gallery__item:nth-child(2) {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  .gallery__item:nth-child(3) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .gallery__item:last-child {
+    grid-column: 2 / 4;
+  }
+
+  .gallery__pic {
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
 }
