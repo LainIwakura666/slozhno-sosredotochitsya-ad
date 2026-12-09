@@ -7,15 +7,10 @@
   --rec-color: transparent;
 }
 
-/* Скрываем REC в светлой теме */
-.page.theme_light .rec {
+.theme_light .header__dark-decoration,
+.theme_light .decorated-zone::before,
+.theme_light .decorated-zone::after {
   display: none;
-}
-
-/* Квадратная обводка вокруг заголовка "no focus" в светлой теме */
-.page.theme_light .header__title-accent {
-  outline: 2px solid var(--heading-color);
-  outline-offset: 4px;
 }
 
 @media (prefers-color-scheme: light) {
@@ -27,13 +22,9 @@
     --cover-image: url('../images/cover-image-light.png');
     --rec-color: transparent;
   }
-
-  :root:not(.theme_dark) .rec {
+  :root:not(.theme_dark) .header__dark-decoration,
+  :root:not(.theme_dark) .decorated-zone::before,
+  :root:not(.theme_dark) .decorated-zone::after {
     display: none;
-  }
-
-  :root:not(.theme_dark) .header__title-accent {
-    outline: 2px solid var(--heading-color);
-    outline-offset: 4px;
   }
 }
