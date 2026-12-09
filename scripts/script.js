@@ -6,7 +6,7 @@
   const buttons = document.querySelectorAll('[data-theme]');
 
   function applyTheme(theme) {
-    root.className = '';
+    root.classList.remove('theme-dark', 'theme-light', 'theme-auto');
     root.classList.add(`theme-${theme}`);
     localStorage.setItem(STORAGE_KEY, theme);
     updateButtons(theme);
@@ -25,8 +25,7 @@
     if (saved) {
       applyTheme(saved);
     } else {
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      applyTheme(prefersLight ? 'light' : 'dark');
+      applyTheme('dark');
     }
   }
 
