@@ -12,6 +12,7 @@
   --title-decor: #ff8dcb;
   --REC-color: transparent;
   --circle-color: transparent;
+  --REC-display: none;
 
   --button-color: #353430;
   --button-color-hover: #32312d66;
@@ -32,6 +33,7 @@
     --title-decor: #ff8dcb;
     --REC-color: transparent;
     --circle-color: transparent;
+    --REC-display: none;
 
     --button-color: #353430;
     --button-color-hover: #32312d66;
