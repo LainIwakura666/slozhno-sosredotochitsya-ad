@@ -4,11 +4,16 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
+}
+
+body {
   min-inline-size: 375px;
   max-inline-size: 1440px;
+  margin-inline: auto;
 }
 
 h1,
