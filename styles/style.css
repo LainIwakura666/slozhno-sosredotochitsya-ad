@@ -256,7 +256,8 @@
 /* Карточки и списки */
 .card__heading {
   margin-block-end: 10px;
-  color: var(--accent-color);
+  color: var(--bg-color);
+  background-color: var(--accent-color);
   font-weight: 700;
   font-size: 18px;
 }
