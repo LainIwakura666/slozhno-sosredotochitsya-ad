@@ -1,14 +1,15 @@
+:root,
 :root.theme-dark {
-  --accent: #ff0070;
-  --bg-dark: #000028;
-  --heading-dark: #db00ff;
-  --text-dark: #f1b2ce;
-  --rec: #ff0070;
-  --cover-dark: url('../images/cover-image-dark.png');
+  --bg-color: #000028;
+  --text-color: #f1b2ce;
+  --accent-color: #ff0070;
+  --heading-color: #db00ff;
+  --cover-image: url('../images/cover-image-dark.png');
+  --rec-color: #ff0070;
 }
 
 .theme-dark .page {
-  background-color: var(--bg-dark);
-  background-image: var(--cover-dark, var(--cover-default));
-  color: var(--text-dark);
+  background-color: var(--bg-color);
+  background-image: var(--cover-image);
+  color: var(--text-color);
 }
