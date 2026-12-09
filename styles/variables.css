@@ -1,4 +1,23 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  --font-main: 'IBM Plex Mono', 'Courier New', monospace;
+  --gap: 20px;
+  --content-min: 375px;
+  --content-max: 1440px;
+
+  --accent: #ff0070;
+  --bg-dark: #000028;
+  --heading-dark: #db00ff;
+  --text-dark: #f1b2ce;
+  --rec: #ff0070;
+
+  --accent-light: #ff8dcb;
+  --bg-light: #fff1f7;
+  --heading-light: #ffc2e6;
+  --text-light: #353430;
+  --rec-light: transparent;
+
+  --cover-default: url('../images/cover-image.png');
+
+  --title-size-mobile: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  --title-size-desktop: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+}
