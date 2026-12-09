@@ -1,16 +1,16 @@
 :root.theme-light {
-  --accent: #ff8dcb;
-  --bg-light: #fff1f7;
-  --heading-light: #ffc2e6;
-  --text-light: #353430;
-  --rec: transparent;
-  --cover-light: url('../images/cover-image-light.png');
+  --bg-color: #fff1f7;
+  --text-color: #353430;
+  --accent-color: #ff8dcb;
+  --heading-color: #ffc2e6;
+  --cover-image: url('../images/cover-image-light.png');
+  --rec-color: transparent;
 }
 
 .theme-light .page {
-  background-color: var(--bg-light);
-  background-image: var(--cover-light, var(--cover-default));
-  color: var(--text-light);
+  background-color: var(--bg-color);
+  background-image: var(--cover-image);
+  color: var(--text-color);
 }
 
 .theme-light .rec {
@@ -18,12 +18,12 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
-    --accent: #ff8dcb;
-    --bg-light: #fff1f7;
-    --heading-light: #ffc2e6;
-    --text-light: #353430;
-    --rec: transparent;
-    --cover-light: url('../images/cover-image-light.png');
+  :root:not(.theme-dark) {
+    --bg-color: #fff1f7;
+    --text-color: #353430;
+    --accent-color: #ff8dcb;
+    --heading-color: #ffc2e6;
+    --cover-image: url('../images/cover-image-light.png');
+    --rec-color: transparent;
   }
 }
