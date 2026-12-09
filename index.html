@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru" class="theme-dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
-  <link rel="icon" href="images/favicon.ico" sizes="any">
-  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="images/mobile-icon.png">
   <title>Сложно сосредоточиться</title>
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles/globals.css">
@@ -16,7 +13,7 @@
   <link rel="stylesheet" href="styles/light.css">
   <script src="scripts/script.js" defer></script>
 </head>
-<body class="page">
+<body class="page theme_dark">
   <header class="header">
     <div class="header__corner header__corner--tl" aria-hidden="true"></div>
     <div class="header__corner header__corner--br" aria-hidden="true"></div>
@@ -25,11 +22,11 @@
       <span class="rec__text">REC</span>
     </div>
 
-    <nav class="theme-menu" aria-label="Переключение цветовой схемы">
-      <ul class="theme-menu__list">
-        <li><button class="theme-menu__btn" data-theme="light" type="button">День</button></li>
-        <li><button class="theme-menu__btn" data-theme="auto" type="button">Авто</button></li>
-        <li><button class="theme-menu__btn" data-theme="dark" type="button">Неон</button></li>
+    <nav class="header__theme-menu" aria-label="Переключение цветовой схемы">
+      <ul class="header__theme-menu-list">
+        <li><button class="header__theme-menu-button header__theme-menu-button_type_light" type="button">День</button></li>
+        <li><button class="header__theme-menu-button header__theme-menu-button_type_auto" type="button">Авто</button></li>
+        <li><button class="header__theme-menu-button header__theme-menu-button_type_dark" type="button">Неон</button></li>
       </ul>
     </nav>
 
