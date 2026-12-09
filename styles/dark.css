@@ -1,8 +1,39 @@
 .page.theme_dark {
-  --bg-color: #000028;
-  --text-color: #f1b2ce;
+  --background-image: url(../images/cover-image-dark.png);
+  --main-font: "IBM Plex Mono", monospace;
+  --background-color: #000028;
+
+  --main-text-color: #f1b2ce;
+  --accent-font-color-for-background: #000028;
+  --title-color: #db00ff;
+
   --accent-color: #ff0070;
-  --heading-color: #db00ff;
-  --cover-image: url('../images/cover-image-dark.png');
-  --rec-color: #ff0070;
+  --accent-color-text: #ff0070;
+  --title-decor: #ff0070;
+  --REC-color: #ff0070;
+  --circle-color: #ff0070;
+
+  --button-color: #ff0070;
+  --button-color-hover: #ff007066;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-image: url(../images/cover-image-dark.png);
+    --main-font: "IBM Plex Mono", monospace;
+    --background-color: #000028;
+
+    --main-text-color: #f1b2ce;
+    --accent-font-color-for-background: #000028;
+    --title-color: #db00ff;
+
+    --accent-color: #ff0070;
+    --accent-color-text: #ff0070;
+    --title-decor: #ff0070;
+    --REC-color: #ff0070;
+    --circle-color: #ff0070;
+
+    --button-color: #ff0070;
+    --button-color-hover: #ff007066;
+  }
 }
