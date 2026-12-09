@@ -1,14 +1,8 @@
-:root.theme-dark {
+.page.theme_dark {
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --heading-color: #db00ff;
   --cover-image: url('../images/cover-image-dark.png');
   --rec-color: #ff0070;
-}
-
-.theme-dark .page {
-  background-color: var(--bg-color);
-  background-image: var(--cover-image);
-  color: var(--text-color);
 }
