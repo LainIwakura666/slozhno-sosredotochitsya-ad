@@ -1,4 +1,4 @@
-:root.theme-light {
+.page.theme_light {
   --bg-color: #fff1f7;
   --text-color: #353430;
   --accent-color: #ff8dcb;
@@ -7,18 +7,19 @@
   --rec-color: transparent;
 }
 
-.theme-light .page {
-  background-color: var(--bg-color);
-  background-image: var(--cover-image);
-  color: var(--text-color);
-}
-
-.theme-light .rec {
+/* Скрываем REC в светлой теме */
+.page.theme_light .rec {
   display: none;
 }
 
+/* Квадратная обводка вокруг заголовка "no focus" в светлой теме */
+.page.theme_light .header__title-accent {
+  outline: 2px solid var(--heading-color);
+  outline-offset: 4px;
+}
+
 @media (prefers-color-scheme: light) {
-  :root.theme-auto {
+  :root:not(.theme_dark) .page {
     --bg-color: #fff1f7;
     --text-color: #353430;
     --accent-color: #ff8dcb;
@@ -27,7 +28,12 @@
     --rec-color: transparent;
   }
 
-  :root.theme-auto .rec {
+  :root:not(.theme_dark) .rec {
     display: none;
+  }
+
+  :root:not(.theme_dark) .header__title-accent {
+    outline: 2px solid var(--heading-color);
+    outline-offset: 4px;
   }
 }
